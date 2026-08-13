@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Имя Фамилия — репетитор немецкого и английского</title>
+<meta name="description" content="Индивидуальные уроки немецкого и английского языка, письменный и устный перевод.">
+
+<!-- ============================================================
+     КАК РЕДАКТИРОВАТЬ ЭТОТ САЙТ
+     ============================================================
+     1. Откройте этот файл в любом текстовом редакторе (Блокнот,
+        VS Code и т.п.)
+     2. Ищите текст в квадратных скобках — [Имя Фамилия],
+        [Услуга 1] и так далее — и замените его на свой.
+     3. Номер телефона / WhatsApp / Telegram меняются в разделе
+        "КОНТАКТЫ" ближе к концу файла — там же отмечено, что
+        менять.
+     4. Сохраните файл — готово, ничего больше ломать не нужно.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper: #ffffff;
+    --paper-2: #f3f3f3;
+    --ink: #1a1a1a;
+    --ink-soft: #5c5c5c;
+    --seal: #1a1a1a;
+    --gold: #7a7a7a;
+    --line: #dcdcdc;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* тонкая текстура бумаги */
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(140,47,57,0.03), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(201,138,62,0.04), transparent 45%);
+    z-index: 0;
+  }
+
+  .card{
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 56px 28px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* восковая печать-медальон с инициалами */
+  .seal{
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--seal);
+    color: #f6ede2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    transform: rotate(-7deg);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+    margin: 0 0 22px;
+  }
+
+  .greeting{
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+  }
+  .greeting span{ color: var(--gold); }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(34px, 7vw, 48px);
+    line-height: 1.08;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .role{
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin: 0 0 30px;
+  }
+
+  .rule{
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 30px 0;
+  }
+
+  h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+
+  .lede{
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 54ch;
+  }
+
+  .services{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .services li{
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    padding: 16px 18px;
+    background: var(--paper-2);
+    border-radius: 4px;
+    border-left: 3px solid var(--seal);
+  }
+
+  .services .num{
+    font-family: 'Fraunces', serif;
+    color: var(--gold);
+    font-size: 15px;
+    min-width: 18px;
+  }
+
+  .services strong{
+    display: block;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .services p{
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  .for-whom{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .for-whom li{
+    font-size: 14px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-soft);
+  }
+
+  .contacts{
+    display: grid;
+    gap: 12px;
+  }
+
+  .contact-btn{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+  }
+  .contact-btn:hover{ background: #333333; transform: translateY(-1px); }
+  .contact-btn .arrow{ opacity: 0.6; }
+
+  .contact-btn.secondary{
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .contact-btn.secondary:hover{ background: var(--paper-2); }
+
+  footer{
+    margin-top: 44px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  @media (max-width: 420px){
+    .card{ padding: 40px 20px 32px; }
+    .contact-btn{ font-size: 15px; padding: 14px 16px; }
+  }
+
+  /* плавное появление блоков при загрузке страницы */
+  @keyframes fadeUp{
+    from{ opacity: 0; transform: translateY(14px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  .card > *{
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .card > *:nth-child(1){ animation-delay: 0.02s; }
+  .card > *:nth-child(2){ animation-delay: 0.10s; }
+  .card > *:nth-child(3){ animation-delay: 0.18s; }
+  .card > *:nth-child(4){ animation-delay: 0.26s; }
+  .card > *:nth-child(5){ animation-delay: 0.32s; }
+  .card > *:nth-child(6){ animation-delay: 0.38s; }
+  .card > *:nth-child(7){ animation-delay: 0.44s; }
+  .card > *:nth-child(8){ animation-delay: 0.50s; }
+  .card > *:nth-child(9){ animation-delay: 0.56s; }
+  .card > *:nth-child(10){ animation-delay: 0.62s; }
+  .card > *:nth-child(11){ animation-delay: 0.68s; }
+  .card > *:nth-child(12){ animation-delay: 0.74s; }
+  .card > *:nth-child(13){ animation-delay: 0.80s; }
+
+  .services li{
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .services li:nth-child(1){ animation-delay: 0.30s; }
+  .services li:nth-child(2){ animation-delay: 0.38s; }
+  .services li:nth-child(3){ animation-delay: 0.46s; }
+
+  .contact-btn{
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .contact-btn:nth-child(1){ animation-delay: 0.55s; }
+  .contact-btn:nth-child(2){ animation-delay: 0.62s; }
+  .contact-btn:nth-child(3){ animation-delay: 0.69s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .contact-btn{ transition: none; }
+    .card > *, .services li, .contact-btn{ animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Медальон — замените "ИФ" на свои инициалы (например, "АК") -->
+  <div class="seal">ИФ</div>
+
+  <p class="greeting">Guten Tag <span>·</span> Hello <span>·</span> Сәлем</p>
+
+  <!-- ИМЯ -->
+  <h1>[Имя Фамилия]</h1>
+  <p class="role">Преподаватель немецкого и английского языка · Перевод</p>
+
+  <hr class="rule">
+
+  <h2>О себе</h2>
+  <p class="lede">
+    [Здесь — короткий рассказ о себе: сколько лет преподаёте, какое образование,
+    с кем любите работать. 2–3 предложения достаточно — это визитка, а не резюме.]
+  </p>
+
+  <hr class="rule">
+
+  <h2>Услуги</h2>
+  <ul class="services">
+    <li>
+      <span class="num">01</span>
+      <div>
+        <strong>[Немецкий язык]</strong>
+        <p>[С нуля и для продолжающих, разговорная практика, подготовка к экзаменам]</p>
+      </div>
+    </li>
+    <li>
+      <span class="num">02</span>
+      <div>
+        <strong>[Английский язык]</strong>
+        <p>[Разговорный, для учёбы и работы, подготовка к международным экзаменам]</p>
+      </div>
+    </li>
+    <li>
+      <span class="num">03</span>
+      <div>
+        <strong>[Письменный и устный перевод]</strong>
+        <p>[Документы, деловая переписка, сопровождение встреч]</p>
+      </div>
+    </li>
+  </ul>
+
+  <hr class="rule">
+
+  <h2>Для кого</h2>
+  <ul class="for-whom">
+    <li>[Взрослым]</li>
+    <li>[Детям и подросткам]</li>
+    <li>[Подготовка к переезду]</li>
+    <li>[Для работы]</li>
+    <li>[Индивидуально и в группах]</li>
+  </ul>
+
+  <hr class="rule">
+
+  <h2>Связаться</h2>
+  <div class="contacts">
+    <!-- Замените номер на свой в формате 77001234567 (без +, пробелов и скобок) -->
+    <a class="contact-btn" href="https://wa.me/77001234567" target="_blank" rel="noopener">
+      Написать в WhatsApp <span class="arrow">→</span>
+    </a>
+    <!-- Замените username на свой ник в Telegram (без @) -->
+    <a class="contact-btn secondary" href="https://t.me/username" target="_blank" rel="noopener">
+      Написать в Telegram <span class="arrow">→</span>
+    </a>
+    <!-- Замените номер телефона -->
+    <a class="contact-btn secondary" href="tel:+77001234567">
+      Позвонить: +7 700 123 45 67 <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    [Имя Фамилия] · немецкий и английский · 2026
+  </footer>
+
+</div>
+
+</body>
+</html>
